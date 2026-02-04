@@ -1,1 +1,289 @@
-404: Not Found
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quddix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-accent: #ff4757; 
+            --glass-btn: rgba(255, 255, 255, 0.05);
+            --glass-hover: rgba(255, 255, 255, 0.15);
+            --text-glow: 0 0 15px rgba(255, 71, 87, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f0f0f;
+            color: white;
+            overflow: hidden;
+            /* ОБНОВЛЕННЫЙ КУРСОР */
+            cursor: url('https://kappa.lol/NQ40S0.png'), auto;
+        }
+
+        /* Принудительный курсор для ссылок и кнопок */
+        a, button, input {
+            cursor: url('https://kappa.lol/NQ40S0.png'), pointer;
+        }
+
+        /* Видео фон */
+        .bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(0.4) contrast(1.1);
+        }
+
+        /* Канвас для эффекта частиц */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 20px;
+            z-index: 1;
+            animation: fadeIn 1.2s ease-out;
+            perspective: 1000px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Аватар */
+        .avatar-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            /* Анимация парения */
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            /* Эффект свечения */
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.2); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .avatar-wrapper:hover .avatar {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 0 50px rgba(255, 71, 87, 0.5);
+            border-color: rgba(255, 71, 87, 0.5);
+        }
+
+        /* Заголовок */
+        h1 { 
+            font-size: 36px; 
+            font-weight: 900; 
+            margin-bottom: 40px; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(to right, #fff, #b3b3b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Ссылки */
+        .links { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 16px; 
+        }
+
+        .btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 25px;
+            background: var(--glass-btn);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .btn i {
+            position: absolute;
+            left: 25px;
+            font-size: 22px;
+            transition: 0.3s;
+        }
+
+        /* Эффекты наведения кнопок */
+        .btn:hover {
+            background: var(--glass-hover);
+            transform: translateY(-4px) scale(1.02);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            color: white;
+        }
+
+        /* Цвета брендов при наведении */
+        .twitch:hover { 
+            box-shadow: 0 0 30px rgba(145, 70, 255, 0.25); 
+            border-color: #9146FF; 
+            background: rgba(145, 70, 255, 0.15);
+        }
+        
+        /* СТИЛЬ ДЛЯ DISCORD */
+        .discord:hover { 
+            box-shadow: 0 0 30px rgba(88, 101, 242, 0.25); 
+            border-color: #5865F2; 
+            background: rgba(88, 101, 242, 0.15);
+        }
+
+        .telegram:hover { 
+            box-shadow: 0 0 30px rgba(34, 158, 217, 0.25); 
+            border-color: #229ED9; 
+            background: rgba(34, 158, 217, 0.15);
+        }
+        .donate:hover { 
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.25); 
+            border-color: #FFD700; 
+            color: #FFD700; 
+            background: rgba(255, 215, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="https://motionbgs.com/media/8623/luffy-meditation.960x540.mp4" type="video/mp4">
+    </video>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="container">
+        <div class="avatar-wrapper">
+            <img src="https://kappa.lol/EGRtlZ.jpg" alt="Quddix" class="avatar">
+        </div>
+
+        <h1>Quddix</h1>
+
+        <div class="links">
+            <a href="https://twitch.tv/quddix" target="_blank" class="btn twitch">
+                <i class="fab fa-twitch"></i> Twitch
+            </a>
+            
+            <a href="https://discord.com/invite/vmnNBTfZnf" target="_blank" class="btn discord">
+                <i class="fab fa-discord"></i> Discord
+            </a>
+
+            <a href="https://t.me/quddix" target="_blank" class="btn telegram">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+            <a href="https://donatex.gg/donate/quddix" target="_blank" class="btn donate">
+                <i class="fas fa-heart"></i> Поддержать
+            </a>
+        </div>
+        
+    </div>
+
+    <script>
+        // Скрипт для создания эффекта летающих частиц (пылинок)
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2; 
+                this.speedX = (Math.random() * 0.5) - 0.25; 
+                this.speedY = (Math.random() * 0.5) - 0.25; 
+                this.opacity = Math.random() * 0.5; 
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
+                if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 15000; 
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

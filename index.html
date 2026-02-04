@@ -26,16 +26,13 @@
             background: #0f0f0f;
             color: white;
             overflow: hidden;
-            /* ОБНОВЛЕННЫЙ КУРСОР */
             cursor: url('https://kappa.lol/NQ40S0.png'), auto;
         }
 
-        /* Принудительный курсор для ссылок и кнопок */
         a, button, input {
             cursor: url('https://kappa.lol/NQ40S0.png'), pointer;
         }
 
-        /* Видео фон */
         .bg-video {
             position: fixed;
             right: 0;
@@ -49,7 +46,6 @@
             filter: brightness(0.4) contrast(1.1);
         }
 
-        /* Канвас для эффекта частиц */
         #particles-canvas {
             position: fixed;
             top: 0;
@@ -75,13 +71,11 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Аватар */
         .avatar-wrapper {
             position: relative;
             width: 150px;
             height: 150px;
             margin: 0 auto 25px;
-            /* Анимация парения */
             animation: float 6s ease-in-out infinite;
         }
 
@@ -97,7 +91,6 @@
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid rgba(255, 255, 255, 0.15);
-            /* Эффект свечения */
             box-shadow: 0 0 30px rgba(255, 71, 87, 0.2); 
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -108,7 +101,6 @@
             border-color: rgba(255, 71, 87, 0.5);
         }
 
-        /* Заголовок */
         h1 { 
             font-size: 36px; 
             font-weight: 900; 
@@ -121,7 +113,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Ссылки */
         .links { 
             display: flex; 
             flex-direction: column; 
@@ -155,7 +146,6 @@
             transition: 0.3s;
         }
 
-        /* Эффекты наведения кнопок */
         .btn:hover {
             background: var(--glass-hover);
             transform: translateY(-4px) scale(1.02);
@@ -164,14 +154,12 @@
             color: white;
         }
 
-        /* Цвета брендов при наведении */
         .twitch:hover { 
             box-shadow: 0 0 30px rgba(145, 70, 255, 0.25); 
             border-color: #9146FF; 
             background: rgba(145, 70, 255, 0.15);
         }
         
-        /* СТИЛЬ ДЛЯ DISCORD */
         .discord:hover { 
             box-shadow: 0 0 30px rgba(88, 101, 242, 0.25); 
             border-color: #5865F2; 
@@ -183,6 +171,7 @@
             border-color: #229ED9; 
             background: rgba(34, 158, 217, 0.15);
         }
+
         .donate:hover { 
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.25); 
             border-color: #FFD700; 
@@ -207,6 +196,14 @@
         <h1>Quddix</h1>
 
         <div class="links">
+            <a href="https://donatex.gg/donate/quddix" target="_blank" class="btn donate">
+                <i class="fas fa-heart"></i> Донат
+            </a>
+
+            <a href="https://t.me/quddix" target="_blank" class="btn telegram">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+
             <a href="https://twitch.tv/quddix" target="_blank" class="btn twitch">
                 <i class="fab fa-twitch"></i> Twitch
             </a>
@@ -214,19 +211,11 @@
             <a href="https://discord.com/invite/vmnNBTfZnf" target="_blank" class="btn discord">
                 <i class="fab fa-discord"></i> Discord
             </a>
-
-            <a href="https://t.me/quddix" target="_blank" class="btn telegram">
-                <i class="fab fa-telegram"></i> Telegram
-            </a>
-            <a href="https://donatex.gg/donate/quddix" target="_blank" class="btn donate">
-                <i class="fas fa-heart"></i> Поддержать
-            </a>
         </div>
         
     </div>
 
     <script>
-        // Скрипт для создания эффекта летающих частиц (пылинок)
         const canvas = document.getElementById('particles-canvas');
         const ctx = canvas.getContext('2d');
 
@@ -247,7 +236,6 @@
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-
                 if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
                 if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
             }
